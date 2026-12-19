@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Exploring Three-Dimensional Time-Dependent Gravitational Potentials Second edition: source reconstruction and orbital predictions"
+authors:
+- family-names: Vargas
+  given-names: Anthony M.
+version: "2.0.0"
+date-released: "2026-12-18"
+license: CC-BY-NC-ND-4.0
+type: article

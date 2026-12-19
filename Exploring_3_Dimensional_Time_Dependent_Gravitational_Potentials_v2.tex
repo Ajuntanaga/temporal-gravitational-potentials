@@ -1,0 +1,271 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,booktabs,longtable}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\setlength{\parskip}{4pt}
+\emergencystretch=3em
+\newcommand{\dd}{\mathrm d}
+\title{Exploring Three-Dimensional Time-Dependent Gravitational Potentials\\[5pt]\large Second edition: source reconstruction and orbital predictions}
+\author{Anthony M. Vargas}
+\date{December 14, 2026}
+\begin{document}\maketitle
+
+\begin{abstract}
+This edition makes the proposed three-dimensional temporal gravitational potential dimensionally complete using spatial light-times $s_i=x_i/c$. Newtonian and Schwarzschild observables then have exact temporal-coordinate forms. The first edition's Gaussian and oscillatory modulation is retained as a source-model hypothesis and its implied mass density is derived. For the Gaussian case, the smooth density becomes negative outside a specified radius, while a central point mass remains. The full cosine-product family also has zero total effective mass and predicts noncentral torques and oriented tides. The positive Gaussian-density alternative instead yields a distinct escape-speed and epicyclic-frequency relation. The enclosed mass first rises to $2e^{-1/2}M$ and then tends to zero: the ansatz is a compensated signed source, not a screened positive isolated mass in ordinary Newtonian vacuum. This is a concrete consequence of the proposed kernel and a direct condition on any physical realization. The former fine-structure and simulation validation claims are replaced with explicit source and observable tests.
+\end{abstract}
+\tableofcontents
+\section{Scope and notation}
+The 109-page first edition explored gravitational potentials in three variables measured in time, with Gaussian envelopes, oscillatory factors, and phase conditions. Its mathematical idea can be made precise by defining
+\begin{equation}
+ s_i=x_i/c,\quad s=|\mathbf s|,\quad T_M=GM/c^3,\quad
+ \phi=\Phi/c^2,\quad \rho_s=c^3\rho.
+\end{equation}
+Here $\Phi$ is gravitational potential per unit mass, $\rho$ is mass per spatial volume, and $\rho_s$ is mass per light-time volume. A coordinate expressed in seconds remains spatial in the metric. Physical time variation is denoted explicitly by $t$; dependence on $s_i$ alone is not time evolution.
+
+\section{Gravity and orbit observables in temporal units}
+From $\nabla_x^2\Phi=4\pi G\rho$ and $\nabla_x=c^{-1}\nabla_s$,
+\begin{equation}
+ \nabla_s^2\Phi=\frac{4\pi G}{c}\rho_s,\qquad
+ \nabla_s^2\phi=\frac{4\pi G}{c^3}\rho_s,\qquad
+ \phi_N=-\frac{T_M}{s}.
+\end{equation}
+The $1/c$ in $\Phi_N=-GM/(cs)$ is essential. Omitting it, as in a literal replacement of $r$ by a variable measured in seconds, changes the dimensions. Newton's equation becomes
+\begin{equation}
+ \frac{\dd^2\mathbf s}{\dd t^2}=-\nabla_s\phi.
+\end{equation}
+Kepler's third law for a test body gives a directly measurable mass-time,
+\begin{equation}
+ T_M=s_a^3\left(\frac{2\pi}{P}\right)^2,\qquad s_a=a_{\rm orb}/c.
+\end{equation}
+For an illustrative Earth circular orbit of radius $26\,560$ km and $GM=3.986004418\times10^{14}\,\mathrm{m^3s^{-2}}$, $s=0.08859596$ s, $T_M\simeq1.47937\times10^{-11}$ s, and $P\simeq43077.8$ s. These are calculations from the supplied radius and mass parameter, not new observations.
+
+For a circular equatorial geodesic in Schwarzschild spacetime, measured against the asymptotic coordinate clock,
+\begin{equation}
+ \omega^2=\frac{T_M}{s^3},\qquad
+ \frac{\dd\tau_p}{\dd t}=\sqrt{1-\frac{3T_M}{s}}
+ =\sqrt{1-3(T_M\omega)^{2/3}}.
+\end{equation}
+Timelike circular orbits require $r>3GM/c^2$; stable ones require $r>6GM/c^2$. This is standard general relativity in temporal units~\cite{ashby}. For a ground-to-satellite comparison the ground potential and rotation must also be included. There is no new cube-root Lorentz factor.
+
+\section{The modulated kernel as an explicit hypothesis}
+Retain the original shape through
+\begin{equation}
+ \Phi=-\frac{GM}{cs}F(\mathbf s),\qquad
+ F=e^{-a s^2}\prod_{i=1}^3\cos(\omega_i s_i),\qquad a>0.
+\end{equation}
+The envelope coefficient $a$ has units $\mathrm{s}^{-2}$, and $\omega_i$ has units $\mathrm{s}^{-1}$. Away from the origin, the implied Newtonian source is
+\begin{equation}
+ \rho_s=-\frac{M}{4\pi}
+ \left[\frac{\nabla_s^2F}{s}+2\nabla_sF\cdot\nabla_s(s^{-1})\right].
+ \label{eq:general}
+\end{equation}
+Distributionally there is also $MF(0)\delta^{(3)}(\mathbf s)$, since $\nabla_s^2(s^{-1})=-4\pi\delta^{(3)}(\mathbf s)$. For this kernel $F(0)=1$. Oscillatory factors supply a non-spherical source; they cannot be justified merely by calling $s_i$ time variables. A vacuum harmonic solution with a specified isolated point source and vanishing potential at infinity is fixed by the usual boundary-value problem. Any additional nontrivial kernel needs an additional source, different boundary conditions, or a new field equation.
+
+\section{The full oscillatory kernel predicts torque and oriented tides}
+The nonradial part supplies an additional prediction that cannot be read from a radial potential plot. Write $C(\mathbf s)=\prod_i\cos(\omega_i s_i)$ and $E=e^{-as^2}$, so $F=EC$. Differentiating $\Phi=-GMF/(cs)$ gives the physical acceleration
+\begin{equation}
+ \mathbf g=\frac{GM}{c^2}\left(\frac{\nabla_sF}{s}-\frac{F\mathbf s}{s^3}\right).
+\end{equation}
+For specific angular momentum $\boldsymbol\ell=\mathbf r\times\dot{\mathbf r}$, with derivatives in the specified coordinate seconds,
+\begin{equation}
+ \boxed{\dot{\boldsymbol\ell}=\frac{GM}{cs}\,E\,\mathbf s\times\nabla_s C.}
+ \label{eq:torque}
+\end{equation}
+The radial Gaussian envelope contributes no torque; the cosine product generally does. Once its parameters and axes are fitted to one data subset, the model predicts transverse accelerations and orbital-plane evolution in another. This is a conditional prediction of the original kernel using standard mechanics, not a new force law established by data.
+
+The physical tidal tensor, acceleration difference per physical separation, is
+\begin{equation}
+ {\cal T}_{ij}=T_M\left[\frac{F_{,ij}}s-
+ \frac{F_{,i}s_j+F_{,j}s_i}{s^3}
+ -\frac{F\delta_{ij}}{s^3}+\frac{3Fs_is_j}{s^5}\right],
+ \qquad \operatorname{tr}{\cal T}=-4\pi G\rho.
+\end{equation}
+Here commas denote derivatives with respect to light-seconds, so ${\cal T}$ has units of inverse coordinate seconds squared. Product derivatives are regular at cosine nodes; expressions involving $\tan(\omega_i s_i)$ must not be interpreted as singularities there.
+
+The near-origin angular structure follows directly by expansion. With $W^2=\sum_i\omega_i^2$ and $n_i=s_i/s$,
+\begin{align}
+ F&=1-\sum_i(a+\omega_i^2/2)s_i^2+O(s^4),\\
+ \Phi&=-\frac{GM}{r}+\frac{GM r}{c^2}
+ \left[a+\frac{W^2}{6}+\frac12\sum_i(\omega_i^2-W^2/3)n_i^2\right]
+ +O(r^3).
+\end{align}
+The remainder has coefficients with the required powers of $c$ and $\omega_i$; it is a local small-$s$ expansion at fixed parameters. The factor $c^{-2}$ in the displayed correction is required dimensionally. Unequal frequencies produce a quadrupolar angular correction. Equal frequencies cancel that term but leave cubic, degree-four angular dependence at the next order: equal axis parameters do not make the full product spherical. These are local angular harmonics of a distributed source, not exterior multipoles of a vacuum region.
+
+For example, on coordinate axis $i$ the inward force relative to a point mass is
+\begin{equation}
+ A_i(s)=e^{-as^2}\left[(1+2as^2)\cos(\omega_i s)
+                   +\omega_i s\sin(\omega_i s)\right].
+\end{equation}
+An illustrative calculation with $a=1\,\mathrm{s}^{-2}$, $\omega_i=(1,2,3)\,\mathrm{s}^{-1}$ and $\mathbf s=(0.3,0.2,0.1)\,\mathrm s$ gives
+\[
+ \frac{\mathbf g}{GM/r^2}=(-0.834595,-0.731225,-0.503759),\qquad
+ \frac{|\mathbf g_{\perp}|}{|\mathbf g_{\parallel}|}=0.201258.
+\]
+These arbitrary parameters demonstrate the prediction; they are not fitted values or evidence for a measured anomaly. The executable check compares analytic forces and tides with finite differences, checks the Poisson trace and torque identities, and evaluates a cosine node without division by a vanishing cosine.
+
+\subsection{Compensation survives the oscillatory extension}
+For fixed finite $\omega_i$, $a>0$, the Gaussian factor makes the flux of $\nabla_s(F/s)$ vanish at infinity. Integrating the distributional Poisson equation over a growing sphere therefore gives
+\begin{equation}
+ M+\int_{\mathbb R^3}\rho_{s,\rm smooth}\,\dd^3s=0.
+\end{equation}
+The full original family, not just its radial limit, requires a signed effective source in Newtonian gravity. Oscillations cannot repair the total-mass obstruction. The torque and tide tests remain mathematically meaningful for that effective-source hypothesis, but an everywhere positive ordinary mass interpretation fails.
+
+\section{A derived consequence: compensation and negative outer density}
+Set all $\omega_i=0$. Radial differentiation gives
+\begin{align}
+ \rho_s(s)&=\frac{M}{4\pi}e^{-as^2}
+              \left(\frac{2a}{s}-4a^2s\right),\quad s>0,\\
+ M_{\rm enc}(s)&=M e^{-as^2}(1+2as^2),\\
+ \frac{g(s)}{GM/(c^2s^2)}&=e^{-as^2}(1+2as^2).
+\end{align}
+Here $g$ is inward acceleration magnitude at physical radius $r=cs$. The smooth density crosses zero at $s_0=1/\sqrt{2a}$, and
+\begin{equation}
+ M_{\rm enc}(s_0)=2e^{-1/2}M=1.2130613M,\qquad
+ M_{\rm enc}(\infty)=0.
+\end{equation}
+Thus the inner smooth region adds $0.2130613M$, while the outer region contributes $-1.2130613M$. Together with the central $M$, the total vanishes. The force remains inward because $M_{\rm enc}>0$ at finite radius, despite the negative outer density. It exceeds the unmodified point-mass force over an inner interval before becoming suppressed; calling the whole profile simple screening misses this feature.
+
+This is a new consequence worked out for the project's ansatz, derived from ordinary Poisson theory. It is not a new gravitational law. Gaussian-screened Coulomb kernels have prior use~\cite{screened}; the absence of a located identical gravity relation does not establish priority. Finite-range gravity is constrained by orbital fits~\cite{ephemeris}, but a bound for another kernel cannot be imported unchanged. In ordinary Newtonian gravity a distribution made solely of nonnegative matter cannot realize it. A modified-gravity interpretation could call $\rho_s$ an effective signed density, but must supply its field equation, conservation, and observational constraints.
+
+\subsection{A sharper local prediction: circular-orbit stability}
+For a spherical potential, the radial epicyclic frequency obeys $\kappa_r^2=\Phi''(r)+3\Phi'(r)/r$. With $y=as^2$,
+\begin{equation}
+ \Omega^2=\frac{T_M}{s^3}e^{-y}(1+2y),\qquad
+ \kappa_r^2=\frac{T_M}{s^3}e^{-y}(1+4y-4y^2).
+ \label{eq:stability}
+\end{equation}
+Stable circular test-particle orbits in this Newtonian ansatz therefore require
+\begin{equation}
+ y<\frac{1+\sqrt2}{2}\simeq1.2071068.
+\end{equation}
+This gives a second observable from the same single envelope parameter: an orbital-frequency profile and a radial-stability boundary. It is not implied by merely drawing the potential. In the stable regime the small-eccentricity apsidal shift per radial period is $2\pi(\Omega/\kappa_r-1)$; it vanishes at $y=1/2$ and changes sign there. These formulas are conditional predictions of the ansatz, not measurements and not a claim of priority over existing central-force theory.
+
+
+\section{Eliminating the parameters: a three-observable prediction}
+The original Gaussian kernel supplies a sharper test than an adjustable potential curve. We retain it here, including its signed source, and eliminate both free parameters. First differentiate explicitly:
+\begin{align}
+ \phi'&=T_Me^{-as^2}(s^{-2}+2a),\\
+ \phi''&=-T_Me^{-as^2}(2s^{-3}+2as^{-1}+4a^2s),\\
+ \Omega^2&=\phi'/s,\qquad \kappa_r^2=\phi''+3\phi'/s.
+\end{align}
+Define dimensionless observables with the potential zero fixed at infinity,
+\begin{equation}
+ D=\frac{|\phi|}{s^2\Omega^2}=\frac{v_{\rm esc}^2}{2v_c^2},\qquad
+ R=\frac{\kappa_r^2}{\Omega^2}.
+\end{equation}
+Step 1: division cancels $T_Me^{-y}/s$, giving $D=(1+2y)^{-1}$. Step 2: invert to obtain $y=(D^{-1}-1)/2$. Step 3: substitute into $R=(1+4y-4y^2)/(1+2y)$:
+\begin{equation}
+ \boxed{R=4-2D-D^{-1}}.
+ \label{eq:observable}
+\end{equation}
+Consequently, a measured escape-to-circular-speed ratio fixes the radial oscillation frequency without a remaining fitted mass or envelope width. The stable domain is
+\begin{equation}
+ 1-1/\sqrt2<D\le1,\qquad 0<R\le4-2\sqrt2.
+\end{equation}
+The maximum follows from $\dd R/\dd D=-2+D^{-2}=0$, at $D=1/\sqrt2$. At $y=1/4$, $D=2/3$ and $R=7/6$: thus $v_{\rm esc}/v_c=\sqrt{4/3}$ and $\kappa_r/\Omega=\sqrt{7/6}$. At $y=1$, $D=1/3$ and $R=1/3$. These are distinct numerical predictions, not fitted outputs.
+
+There is a strong physical qualification. Any spherical nonnegative finite mass distribution with $\Phi(\infty)=0$ satisfies
+\begin{equation}
+ |\Phi(r)|=G\left[\frac{M(<r)}r+\int_r^\infty\frac{\dd M(u)}u\right]
+ \ \ge\ \frac{GM(<r)}r=v_c^2,
+\end{equation}
+so $D\ge1$. The original kernel instead has $D<1$ for $a>0$, reflecting its negative outer source. Thus equation~(\ref{eq:observable}) is a precise conditional signature of this proposed effective force, not a prediction for ordinary positive matter. A useful test needs an isolated approximately spherical system, a defined escape boundary, nearly circular test orbits, and independently estimated escape and epicyclic frequencies. Tidal boundaries, extra components, or a different potential zero change the relation. No such data fit is performed in this edition. This consequence is new to the project's derivation; priority as a new law has not been established.
+
+\section{A positive-source Gaussian replacement}
+The failed positive-mass interpretation can be repaired while retaining the original Gaussian spatial scale: apply the envelope to the source, then solve for the potential. This is a different, explicitly identified model, not an unnoticed alteration of the previous kernel. Set
+\begin{equation}
+ \rho_s(s)=\frac{Ma^{3/2}}{\pi^{3/2}}e^{-as^2}.
+\end{equation}
+The normalization follows by $z=\sqrt a s$:
+$4\pi\int_0^\infty\rho_s s^2\dd s=(4M/\sqrt\pi)\int_0^\infty z^2e^{-z^2}\dd z=M$.
+Integration to finite $s$ gives
+\begin{equation}
+ F(y)=\frac{M(<s)}M=\operatorname{erf}\sqrt y-\frac{2\sqrt y}{\sqrt\pi}e^{-y},\qquad
+ F_y=\frac{2\sqrt y}{\sqrt\pi}e^{-y}.
+\end{equation}
+Integrating $\phi'=T_MF/s^2$ with $\phi(\infty)=0$ then yields
+\begin{equation}
+ \phi_G=-\frac{T_M}{s}\operatorname{erf}(\sqrt a s).
+\end{equation}
+Differentiate and substitute in the orbital equations:
+\begin{align}
+ \Omega_G^2&=\frac{T_MF(y)}{s^3},\\
+ \kappa_G^2&=\frac{T_M}{s^3}\left[F(y)+\frac{4y^{3/2}e^{-y}}{\sqrt\pi}\right],\\
+ D_G&=\frac{\operatorname{erf}\sqrt y}{F(y)}>1,\qquad
+ R_G=1+\frac{4y^{3/2}e^{-y}}{\sqrt\pi F(y)}>1.
+\end{align}
+Near the center $F(y)=4y^{3/2}/(3\sqrt\pi)+O(y^{5/2})$. Therefore $\Omega_G^2\to4T_Ma^{3/2}/(3\sqrt\pi)$ and $\kappa_G/\Omega_G\to2$: a harmonic core. At large radius $F\to1$, $D_G\to1$, and $\kappa_G/\Omega_G\to1$: a point-mass exterior. All circular orbits are radially stable. This is the known Newtonian Gaussian sphere, used here as a physically admissible replacement for an interpretation that failed. Its analytic predictions are accurate solutions of the stated model; empirical accuracy for any particular object requires fitting its source and testing independent observables.
+
+\subsection{An independent orbital prediction of the replacement}
+Subtracting one from $D_G$ cancels the error function in its numerator:
+\[
+ D_G-1=\frac{2\sqrt y e^{-y}}{\sqrt\pi F(y)}.
+\]
+Multiplying by $2y$ gives the entire excess of $R_G$ over unity. Therefore
+\begin{equation}
+ \boxed{R_G=1+2y(D_G-1).}
+ \label{eq:gaussian-closure}
+\end{equation}
+The two expressions $D_G(y)$ and $R_G(y)$ trace a one-parameter curve with neither total mass nor Gaussian width remaining. $D_G(y)$ is strictly decreasing: writing $A(y)=\operatorname{erf}\sqrt y$ and $B(y)=2\sqrt y e^{-y}/\sqrt\pi$, one has $A'=B/(2y)$, $F'=B$, and
+\[
+ D_G'=\frac{B}{F^2}\left(\frac{F}{2y}-A\right)<0,
+\]
+because $F=\int_0^y2\sqrt z e^{-z}\dd z/\sqrt\pi<2y\int_0^y e^{-z}\dd z/\sqrt{\pi z}=2yA$. Thus a finite measured $D_G>1$ determines a unique $y$, and Eq.~\eqref{eq:gaussian-closure} predicts the epicyclic ratio on a separate measurement. For example, $y=1$ yields $D_G=1.970800$, $R_G=2.941600$, and $\kappa_G/\Omega_G=1.715109$. Across finite $y>0$, $1<R_G<4$. The upper bound follows from $F(y)>(4/3\sqrt\pi)y^{3/2}e^{-y}$.
+
+This is a useful replacement prediction from the retained Gaussian scale and positive-source requirement. It is a property of the ordinary Gaussian sphere, not a new gravitational law. Extracting all three quantities from one fitted potential would merely reproduce the fit; a meaningful test estimates escape/circular speeds and radial oscillation independently.
+
+\subsection{Density sign fixes the direction of nearly circular precession}
+The connection between source density and radial frequency is more general than either kernel. In physical radius $r=cs$, spherical Poisson and the orbital definitions imply
+\begin{align}
+ 4\pi G\rho&=\Phi_{,rr}+2\Phi_{,r}/r,\\
+ \kappa_r^2-\Omega^2&=(\Phi_{,rr}+3\Phi_{,r}/r)-\Phi_{,r}/r\\
+ &=4\pi G\rho.
+\end{align}
+These frequencies use the same Newtonian evolution clock; the density in this equation is mass per physical volume. For a stable nearly circular orbit, the apsidal advance per radial period is $2\pi(\Omega/\kappa_r-1)$. Positive local density gives retrograde precession relative to a Kepler ellipse, zero density gives no such Newtonian contribution, and negative density gives prograde precession. Other components and relativistic corrections must be included in an observational comparison.
+
+For the original Gaussian-potential kernel, $\kappa_r^2-\Omega^2=(T_M/s^3)e^{-y}(2y-4y^2)$. Its sign changes at exactly $y=1/2$, the source-density zero: the outer stable region has prograde precession tied to negative effective density. For the positive Gaussian-source replacement the difference is $4T_Ma^{3/2}e^{-y}/\sqrt\pi>0$. This supplies a direct discriminant between the two interpretations while making their source assumptions explicit. The numerical script checks shell-integrated potential, inversion of $D_G$, the closure relation and the density-frequency identity.
+
+\section{Phase conditions and the fine-structure claim}
+A condition $\sum_i\omega_i s_i=2\pi n$ is dimensionless and can specify a phase surface. It does not quantize a physical spectrum until an evolution equation, domain, and boundary condition select the modes. Likewise $E_i=\hbar\omega_i$ supplies an energy scale only after a physical mode has been identified.
+
+The first edition's pp.~15--18 proposed obtaining the fine-structure constant from an energy ratio. The displayed substitutions yield a factor proportional to $24\pi^2/\alpha_{\rm fs}$ rather than $\alpha_{\rm fs}$. Page~20 says the envelope coefficient was chosen to match the target. Such a choice calibrates a free parameter and is not a prediction of the constant. This edition does not retain that derivation or treat the associated simulation as validation.
+
+\section{What a physical extension must add}
+If $a$ or the oscillatory factors vary with physical time, the implied source varies. A continuity equation must accompany it:
+\begin{equation}
+ \partial_t\rho_s+\nabla_s\cdot\mathbf J_s=0,\qquad \mathbf J_s=c^2\rho\mathbf v.
+\end{equation}
+A changing scalar potential alone supplies neither that flux nor a relativistic stress tensor. A consistent relativistic extension needs a metric or action and a conserved stress-energy source. Spatial-coordinate relabeling leaves these requirements intact.
+
+A useful test fixes $a$ and $M$ using one observable, predicts the force or orbital profile on a separate radial interval, and compares it with a Newtonian/relativistic baseline with the same input data. Equation~(\ref{eq:stability}) provides a particularly sharp additional consequence. The signs and stability boundary should be checked before interpreting a fit as a new force. The current work contains no independently identified matter source that realizes the signed profile and no held-out gravitational measurement supporting it.
+
+\section{Modern mathematics: what transfers}
+The framework companion develops the OpenAI slow-clock chain rule and the Anthropic zeta rank inequality. A clock change must carry its derivative and source terms; it cannot remove the source constraints derived here. The newer black-hole gauge-theory and modular-bootstrap results require action and symmetry assumptions not supplied by this potential. Their verification methods are useful; their physical conclusions do not transfer by variable substitution.
+
+\section{Revision and reproducibility}
+The revision bundle's numerical scripts check the density zero, enclosed-mass maximum, integrated positive and negative source contributions, epicyclic polynomial, Gaussian-source cross-observable relation, and analytic anisotropic forces and tides against finite differences. The original 109-page PDF is preserved. Legacy kernel plots are exploratory illustrations, not included as evidence. The accompanying compendium displays the corrected source interpretation and stability consequences.
+
+\section{Which clock measures the orbital frequencies?}
+The Newtonian orbital equations above use the specified coordinate $t$ and $s=r/c$; they do not supply a spacetime metric. If a separate clock model gives a constant lapse $N_0=d\tau_p/dt$ at a circular reference orbit, then
+\[
+ \Omega_{\tau_p}=\Omega_t/N_0,\qquad
+ \kappa_{\tau_p}=\kappa_t/N_0,\qquad
+ R=\kappa_{\tau_p}^2/\Omega_{\tau_p}^2=\kappa_t^2/\Omega_t^2.
+\]
+The physical speed ratio $D=v_{\rm esc}^2/(2v_c^2)$ also survives a common constant reparameterization. Do not insert a rescaled frequency into $D=|\phi|/(s^2\Omega_t^2)$ while leaving the original potential convention fixed; that mixes clocks. Nor do clocks on different orbits necessarily share one lapse. For $y=1/4$, $D=2/3$ and $R=7/6$ remain unchanged when both frequencies are divided by $N_0=0.97$.
+For a varying lapse the radial acceleration transforms as
+\[
+ s_{tt}=N^2s_{\tau_p\tau_p}+N_t s_{\tau_p}.
+\]
+A finite oscillation cannot be converted by simply replacing its frequency. These chain rules preserve the original model's conditional relation; they do not upgrade a Newtonian ansatz into a relativistic metric or establish observational accuracy.
+
+\begin{thebibliography}{9}
+\bibitem{ashby} N. Ashby, \emph{Relativity in the Global Positioning System}, Living Rev. Relativity \textbf{6}, 1 (2003). \url{https://doi.org/10.12942/lrr-2003-1}.
+\bibitem{original} A. M. Vargas, \emph{Exploring 3-Dimensional Time-Dependent Gravitational Potentials}, first edition, project source PDF, pp.~14--20 and 86.
+\bibitem{screened} A. K. Aringazin and M. G. Kucherenko, discussion of Gaussian-screened Coulomb approximations (2000). \url{https://arxiv.org/abs/physics/0001057}. Prior use of the kernel does not establish this gravitational interpretation.
+\bibitem{ephemeris} L. Bernus et al., Phys. Rev. D \textbf{102}, 021501 (2020). \url{https://arxiv.org/abs/2006.12304}. Its Yukawa bounds cannot be numerically transferred to a Gaussian law without a new ephemeris fit.
+\end{thebibliography}
+
+\end{document}
